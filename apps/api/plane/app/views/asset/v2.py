@@ -37,7 +37,6 @@ from plane.app.permissions import allow_permission, ROLE
 from plane.utils.cache import invalidate_cache_directly
 from plane.utils.path_validator import sanitize_filename
 from plane.bgtasks.storage_metadata_task import get_asset_object_metadata
-from plane.throttles.asset import AssetRateThrottle
 
 
 def can_modify_asset(user, asset):
@@ -941,8 +940,6 @@ class AssetCheckEndpoint(BaseAPIView):
 
 
 class DuplicateAssetEndpoint(BaseAPIView):
-    throttle_classes = [AssetRateThrottle]
-
     def get_entity_id_field(self, entity_type, entity_id):
         # A workspace logo has no entity field: its workspace is always the URL workspace
 
